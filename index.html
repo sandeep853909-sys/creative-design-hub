@@ -1,12 +1,210 @@
-👑 CREATIVE DESIGN HUB
-FREE ONLINE DESIGN MAKER
 
-अपना डिजाइन बनाओ
-अपना चैनल नाम लिखें और डिजाइन तैयार करें।
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Design Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:28px 12px;
+ background:#050505;border-bottom:2px solid #c9a34d;
+}
+header h1{color:#e9c46a;font-size:27px;margin:5px}
+header p{color:#ccc}
+main{max-width:700px;margin:auto;padding:18px}
+h2{color:#e9c46a;text-align:center}
+label{display:block;margin-top:17px;color:#e9c46a}
+input,select{
+ width:100%;padding:14px;margin-top:8px;
+ background:#1c1c1c;color:white;
+ border:1px solid #987638;border-radius:9px;
+ font-size:16px;
+}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ background:linear-gradient(90deg,#b58b35,#f3d78b);
+ color:#111;border:0;border-radius:9px;
+ font-size:16px;font-weight:bold;
+}
+.preview{
+ margin-top:22px;padding:10px;
+ background:#191919;border:1px solid #947437;
+ border-radius:12px;
+}
+canvas{width:100%;display:block;border-radius:8px}
+.small{text-align:center;color:#aaa;font-size:13px}
+footer{text-align:center;color:#999;padding:25px}
+</style>
+</head>
+<body>
 
-अपना YouTube चैनल नाम लिखें
- 
-YouTube Banner
- 
-Black & Gold
- GENERATE DESIGN  DOWNLOAD DESIGN
+<header>
+<h1>👑 CREATIVE DESIGN HUB</h1>
+<p>FREE PREMIUM ONLINE DESIGN MAKER</p>
+</header>
+
+<main>
+<h2>अपना डिजाइन बनाओ</h2>
+<p class="small">अपना चैनल नाम लिखें और अपना पसंदीदा डिजाइन तैयार करें।</p>
+
+<label>अपना YouTube चैनल नाम लिखें</label>
+<input id="channel" placeholder="Example: Bhakti Path">
+
+<label>डिजाइन चुनें</label>
+<select id="type">
+<option value="banner">YouTube Banner</option>
+<option value="dp">YouTube DP / Logo</option>
+</select>
+
+<label>अपनी डिजाइन थीम चुनें</label>
+<select id="theme">
+<option value="gold">Premium Black & Gold</option>
+<option value="blue">Neon Blue Gaming</option>
+<option value="red">Red Gaming</option>
+<option value="purple">Royal Purple</option>
+</select>
+
+<label>अपना टैगलाइन लिखें</label>
+<input id="tagline" placeholder="Subscribe For More Videos">
+
+<button onclick="generate()">✨ GENERATE DESIGN</button>
+
+<div class="preview">
+<h3 style="text-align:center;color:#e9c46a">YOUR DESIGN PREVIEW</h3>
+<canvas id="canvas" width="1280" height="720"></canvas>
+<p class="small">आपका डिजाइन यहाँ दिखाई देगा।</p>
+</div>
+
+<button onclick="downloadDesign()">⬇ DOWNLOAD DESIGN</button>
+</main>
+
+<footer>
+👑 Creative Design Hub<br>
+Free Online Graphic Design Maker
+</footer>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+const themes={
+gold:["#080808","#e9c46a"],
+blue:["#06152b","#00d9ff"],
+red:["#240606","#ff4545"],
+purple:["#170a2b","#c99cff"]
+};
+
+function generate(){
+const name=document.getElementById("channel").value.trim();
+const tagline=document.getElementById("tagline").value.trim();
+const type=document.getElementById("type").value;
+const theme=document.getElementById("theme").value;
+
+if(!name){
+alert("पहले अपना चैनल नाम लिखें!");
+return;
+}
+
+const bg=themes[theme][0];
+const accent=themes[theme][1];
+
+canvas.width=type==="dp"?720:1280;
+canvas.height=720;
+
+const w=canvas.width;
+const h=canvas.height;
+
+let gradient=ctx.createLinearGradient(0,0,w,h);
+gradient.addColorStop(0,bg);
+gradient.addColorStop(1,"#252525");
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,w,h);
+
+// Background decoration
+for(let i=0;i<35;i++){
+ctx.beginPath();
+ctx.arc((i*173)%w,(i*97)%h,3,0,Math.PI*2);
+ctx.fillStyle=accent;
+ctx.globalAlpha=.35;
+ctx.fill();
+}
+ctx.globalAlpha=1;
+
+// Border
+ctx.strokeStyle=accent;
+ctx.lineWidth=8;
+ctx.strokeRect(25,25,w-50,h-50);
+
+ctx.textAlign="center";
+ctx.fillStyle=accent;
+
+if(type==="dp"){
+ctx.beginPath();
+ctx.arc(w/2,h/2,270,0,Math.PI*2);
+ctx.lineWidth=12;
+ctx.stroke();
+
+ctx.font="bold 65px Arial";
+ctx.fillText("👑",w/2,h/2-105);
+
+ctx.font="bold 48px Arial";
+let shortName=name.toUpperCase();
+while(ctx.measureText(shortName).width>570 && shortName.length>3){
+shortName=shortName.slice(0,-1);
+}
+ctx.fillText(shortName,w/2,h/2);
+
+ctx.font="bold 28px Arial";
+ctx.fillText("OFFICIAL",w/2,h/2+65);
+
+}else{
+ctx.font="bold 35px Arial";
+ctx.fillText("WELCOME TO",w/2,220);
+
+let display=name.toUpperCase();
+let fontSize=85;
+ctx.font="bold "+fontSize+"px Arial";
+while(ctx.measureText(display).width>w-130 && fontSize>35){
+fontSize-=3;
+ctx.font="bold "+fontSize+"px Arial";
+}
+ctx.fillText(display,w/2,355);
+
+ctx.fillStyle="#ffffff";
+ctx.font="bold 28px Arial";
+ctx.fillText(tagline || "LIKE • SHARE • SUBSCRIBE",w/2,440);
+
+ctx.strokeStyle=accent;
+ctx.lineWidth=3;
+ctx.beginPath();
+ctx.moveTo(w/2-250,490);
+ctx.lineTo(w/2+250,490);
+ctx.stroke();
+
+ctx.font="22px Arial";
+ctx.fillStyle=accent;
+ctx.fillText("OFFICIAL YOUTUBE CHANNEL",w/2,545);
+}
+}
+
+function downloadDesign(){
+const name=document.getElementById("channel").value.trim();
+if(!name){
+alert("पहले डिजाइन तैयार करें!");
+return;
+}
+const link=document.createElement("a");
+link.download="Creative-Design-"+name.replace(/\s+/g,"-")+".png";
+link.href=canvas.toDataURL("image/png");
+link.click();
+}
+generate();
+</script>
+</body>
+</html>
