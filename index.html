@@ -1,291 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creative Design Hub 2.0</title>
+<meta name="theme-color" content="#090812">
+<title>Creative Design Hub — Professional Studio</title>
 <style>
+:root{--gold:#f4c96b;--panel:#151321;--line:#342d49;--muted:#aaa6ba}
 *{box-sizing:border-box}
-body{
- margin:0;background:#090914;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:25px 12px;text-align:center;
- background:linear-gradient(135deg,#17102d,#080812);
- border-bottom:2px solid #a66cff;
-}
-header h1{color:#d1a2ff;font-size:27px;margin:5px}
-header p{color:#bbb;font-size:13px}
-main{max-width:760px;margin:auto;padding:16px}
-h2{text-align:center;color:#d1a2ff}
-.panel{
- background:#171725;border:1px solid #39304d;
- padding:17px;border-radius:15px;margin:15px 0;
-}
-label{
- display:block;color:#d1a2ff;
- margin-top:15px;font-weight:bold;font-size:14px
-}
-input,select{
- width:100%;padding:13px;margin-top:8px;
- background:#252538;color:white;
- border:1px solid #655080;border-radius:9px;
- font-size:15px;
-}
-button{
- width:100%;padding:14px;margin-top:15px;
- background:linear-gradient(100deg,#8b4bdb,#d0a0ff);
- color:white;border:0;border-radius:9px;
- font-weight:bold;font-size:15px;
-}
-button:active{opacity:.8}
-.preview{
- background:#10101a;padding:12px;
- border:1px solid #654a87;border-radius:14px;
-}
-canvas{width:100%;display:block;border-radius:8px}
-.small{text-align:center;color:#aaa;font-size:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input[type=color]{height:48px;padding:5px}
-input[type=file]{font-size:12px}
-footer{text-align:center;color:#aaa;padding:25px}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#29203c 0,#0b0912 48%,#07070c 100%);color:#fff;font-family:Arial,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{padding:26px 16px 22px;text-align:center;border-bottom:1px solid #4a3b63;background:linear-gradient(135deg,#100d1d,#21152c 55%,#0b0a12)}
+.logo{font-size:13px;letter-spacing:4px;color:#c6a5ff;font-weight:800}
+header h1{margin:8px 0 6px;font-size:clamp(25px,5vw,42px);letter-spacing:1px;background:linear-gradient(90deg,#fff0b4,#e2b5ff,#7de8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;color:#c2bdce;font-size:14px}
+main{width:min(100% - 24px,900px);margin:22px auto 40px}
+.panel{background:linear-gradient(145deg,rgba(28,24,42,.97),rgba(14,13,23,.98));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 55px #0007}
+h2{margin:0 0 7px;color:#f1d18a;font-size:21px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 17px}
+label{display:block;color:#e8d4a7;font-size:13px;font-weight:700;margin:15px 0 7px}
+input,select{width:100%;background:#0d0c15;color:#fff;border:1px solid #514363;border-radius:10px;padding:13px 12px;font-size:16px;outline:none}
+input:focus,select:focus{border-color:#c69cff;box-shadow:0 0 0 3px #b78bff22}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:11px;padding:14px 15px;font-weight:800;font-size:15px;cursor:pointer}
+.primary{width:100%;margin-top:18px;color:#17101d;background:linear-gradient(100deg,#f5d27c,#c69aff,#7ce7f4);box-shadow:0 7px 22px #9b78e944}
+.secondary{background:#242033;color:#eee;border:1px solid #554968}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.previewBox{margin-top:18px;padding:12px;border:1px solid #403650;border-radius:14px;background:#090810}
+.previewHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;color:#e8d4a7;font-weight:700;font-size:14px}
+#canvas{display:block;width:100%;height:auto;border-radius:8px;background:#111}
+.hint{font-size:12px;color:#aaa6ba;text-align:center;line-height:1.5;margin:10px 3px 0}
+footer{text-align:center;color:#817b90;font-size:12px;padding:0 15px 28px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:15px}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>👑 CREATIVE DESIGN HUB</h1>
-<p>PREMIUM ONLINE GRAPHIC DESIGN STUDIO</p>
+  <div class="logo">PREMIUM CREATIVE STUDIO</div>
+  <h1>👑 CREATIVE DESIGN HUB</h1>
+  <p>Professional YouTube DP & Banner Maker</p>
 </header>
-
 <main>
-<h2>✨ अपना प्रोफेशनल डिजाइन बनाओ</h2>
-<p class="small">अपनी पसंद का डिजाइन बनाएं और HD में डाउनलोड करें।</p>
+<section class="panel">
+  <h2>अपना प्रोफेशनल डिजाइन बनाओ</h2>
+  <p class="sub">चैनल का नाम लिखें, डिजाइन चुनें और अपना हाई-क्वालिटी PNG तैयार करें। हर नाम के लिए लेआउट अपने आप अलग चुना जाएगा।</p>
 
-<div class="panel">
+  <label for="channel">YouTube चैनल का नाम</label>
+  <input id="channel" maxlength="32" placeholder="जैसे: CREATIVE BOY" autocomplete="off">
 
-<label>अपना चैनल या ब्रांड नाम</label>
-<input id="channel" placeholder="अपना नाम लिखें">
+  <div class="grid">
+    <div>
+      <label for="kind">डिजाइन का प्रकार</label>
+      <select id="kind">
+        <option value="banner">YouTube Banner</option>
+        <option value="dp">YouTube DP / Logo</option>
+      </select>
+    </div>
+    <div>
+      <label for="theme">डिजाइन थीम</label>
+      <select id="theme">
+        <option value="auto">Auto — नाम के अनुसार</option>
+        <option value="gold">Luxury Black & Gold</option>
+        <option value="blue">Neon Blue Gaming</option>
+        <option value="purple">Royal Purple</option>
+        <option value="red">Red & Black Gaming</option>
+        <option value="emerald">Emerald Premium</option>
+        <option value="silver">Silver Tech</option>
+      </select>
+    </div>
+  </div>
 
-<label>डिजाइन का प्रकार</label>
-<select id="type">
-<option value="banner">YouTube Banner</option>
-<option value="dp">YouTube DP / Logo</option>
-</select>
+  <label for="tagline">टैगलाइन (वैकल्पिक)</label>
+  <input id="tagline" maxlength="48" placeholder="जैसे: CREATE • INSPIRE • REPEAT">
 
-<label>डिजाइन टेम्पलेट</label>
-<select id="theme">
-<option value="gold">Premium Black Gold</option>
-<option value="blue">Neon Blue Gaming</option>
-<option value="purple">Royal Purple</option>
-<option value="red">Red Fire Gaming</option>
-<option value="green">Emerald Green</option>
-</select>
+  <button class="primary" id="generate">✨ GENERATE PROFESSIONAL DESIGN</button>
 
-<label>अपनी टैगलाइन</label>
-<input id="tagline" placeholder="Subscribe For More">
-
-<label>अपनी फोटो अपलोड करें (वैकल्पिक)</label>
-<input type="file" id="photo" accept="image/*">
-
-<div class="row">
-<div>
-<label>नाम का रंग</label>
-<input type="color" id="textColor" value="#ffffff">
-</div>
-<div>
-<label>बॉर्डर का रंग</label>
-<input type="color" id="borderColor" value="#c99aff">
-</div>
-</div>
-
-<button onclick="generate()">✨ GENERATE DESIGN</button>
-</div>
-
-<div class="preview">
-<h3 style="text-align:center;color:#d1a2ff">
-YOUR PREMIUM DESIGN
-</h3>
-<canvas id="canvas" width="1280" height="720"></canvas>
-<p class="small">आपका डिजाइन यहाँ दिखाई देगा।</p>
-</div>
-
-<button onclick="downloadDesign()">⬇ DOWNLOAD HD PNG</button>
-
-<footer>
-👑 CREATIVE DESIGN HUB 2.0<br>
-Create • Design • Download
-</footer>
+  <div class="previewBox">
+    <div class="previewHead"><span>YOUR DESIGN PREVIEW</span><span id="sizeLabel">2560 × 1440</span></div>
+    <canvas id="canvas" width="1280" height="720"></canvas>
+    <p class="hint" id="hint">Banner preview · YouTube safe-area के अंदर मुख्य टेक्स्ट रखा गया है।</p>
+  </div>
+  <div class="actions">
+    <button class="secondary" id="change">↻ नया लेआउट</button>
+    <button class="primary" id="download">⬇ DOWNLOAD PNG</button>
+  </div>
+</section>
 </main>
+<footer>CREATIVE DESIGN HUB · Made for creators</footer>
 
 <script>
-const canvas=document.getElementById("canvas");
-const ctx=canvas.getContext("2d");
-let uploadedImage=null;
-
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
 const themes={
-gold:["#080810","#bd9144","#f8dc91"],
-blue:["#06152c","#087bdb","#00e5ff"],
-purple:["#130a28","#7734bd","#d5a0ff"],
-red:["#210707","#b51e2c","#ff7777"],
-green:["#061d18","#087d60","#76ffd1"]
+ gold:{bg:'#090812',mid:'#292033',a:'#f3ca72',b:'#fff0bd'},
+ blue:{bg:'#050d1b',mid:'#102b4a',a:'#00e5ff',b:'#b6f8ff'},
+ purple:{bg:'#10091d',mid:'#30204a',a:'#c58cff',b:'#f1d7ff'},
+ red:{bg:'#160709',mid:'#40121b',a:'#ff465d',b:'#ffd0d5'},
+ emerald:{bg:'#061510',mid:'#123d31',a:'#55e0ad',b:'#d1ffea'},
+ silver:{bg:'#090d14',mid:'#283344',a:'#c8dcf4',b:'#ffffff'}
 };
+let variation=0, currentName='';
 
-document.getElementById("photo").addEventListener("change",e=>{
-const file=e.target.files[0];
-if(!file)return;
-const reader=new FileReader();
-reader.onload=()=>{
-const img=new Image();
-img.onload=()=>{uploadedImage=img;generate()};
-img.src=reader.result;
-};
-reader.readAsDataURL(file);
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rand(seed){let x=seed||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function fitText(text,maxWidth,start,min=30){let size=start;do{ctx.font=`900 ${size}px Arial, "Noto Sans Devanagari", sans-serif`;if(ctx.measureText(text).width<=maxWidth)break;size-=2}while(size>min);return size}
+function drawCrown(cx,cy,scale,color){
+ ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+ ctx.shadowColor=color;ctx.shadowBlur=24;ctx.fillStyle=color;ctx.strokeStyle='#fff0ba';ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(-48,22);ctx.lineTo(-58,-26);ctx.lineTo(-23,-5);ctx.lineTo(0,-42);ctx.lineTo(23,-5);ctx.lineTo(58,-26);ctx.lineTo(48,22);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff0ba';ctx.fillRect(-48,24,96,10);
+ ctx.restore();
+}
+function background(w,h,t,seed){
+ let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,t.bg);g.addColorStop(.52,t.mid);g.addColorStop(1,'#080810');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ let glow=ctx.createRadialGradient(w*.5,h*.48,20,w*.5,h*.48,w*.65);glow.addColorStop(0,t.a+'24');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ const r=rand(seed);for(let i=0;i<95;i++){let x=r()*w,y=r()*h,rad=1+r()*3;ctx.globalAlpha=.12+r()*.32;ctx.fillStyle=i%3?t.a:t.b;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ // Fine diagonal light streaks
+ ctx.save();ctx.globalAlpha=.12;ctx.strokeStyle=t.a;ctx.lineWidth=2;
+ for(let i=-h;i<w;i+=120){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+h,h);ctx.stroke()}ctx.restore();
+}
+function frame(w,h,t,style){
+ ctx.save();ctx.strokeStyle=t.a;ctx.lineWidth=style%2?7:4;ctx.shadowColor=t.a;ctx.shadowBlur=18;
+ if(style%3===0){rr(24,24,w-48,h-48,24);ctx.stroke()}
+ else if(style%3===1){ctx.strokeRect(28,28,w-56,h-56);ctx.globalAlpha=.55;ctx.lineWidth=2;ctx.strokeRect(44,44,w-88,h-88)}
+ else{ctx.beginPath();ctx.moveTo(35,85);ctx.lineTo(35,35);ctx.lineTo(w-35,35);ctx.lineTo(w-35,85);ctx.moveTo(35,h-85);ctx.lineTo(35,h-35);ctx.lineTo(w-35,h-35);ctx.lineTo(w-35,h-85);ctx.stroke()}
+ ctx.restore();
+}
+function drawBanner(name,tag,t,seed,layout){
+ const w=2560,h=1440;canvas.width=w;canvas.height=h;
+ background(w,h,t,seed);frame(w,h,t,layout);
+ // Main content is kept inside the central YouTube banner safe area.
+ const cx=w/2, cy=h/2;
+ ctx.save();
+ // Central translucent premium plate
+ let pw=layout%2?1660:1760, ph=600, px=cx-pw/2, py=cy-ph/2;
+ let plate=ctx.createLinearGradient(px,py,px+pw,py+ph);plate.addColorStop(0,'#090812cc');plate.addColorStop(.5,'#171322df');plate.addColorStop(1,'#090812cc');
+ ctx.fillStyle=plate;rr(px,py,pw,ph,42);ctx.fill();ctx.strokeStyle=t.a+'aa';ctx.lineWidth=3;ctx.stroke();
+ ctx.restore();
+ // Side ornaments
+ ctx.save();ctx.strokeStyle=t.a;ctx.lineWidth=5;ctx.globalAlpha=.8;
+ for(let side of [-1,1]){let x=cx+side*900;ctx.beginPath();ctx.moveTo(x-70,cy);ctx.lineTo(x+70,cy);ctx.stroke();ctx.beginPath();ctx.arc(x,cy,22,0,Math.PI*2);ctx.stroke()}ctx.restore();
+ if(layout%3===0){
+   drawCrown(cx,cy-170,1.5,t.a);
+   ctx.textAlign='center';ctx.shadowColor=t.a;ctx.shadowBlur=28;ctx.fillStyle=t.b;
+   let fs=fitText(name.toUpperCase(),1500,190,70);ctx.font=`900 ${fs}px Arial, "Noto Sans Devanagari", sans-serif`;ctx.fillText(name.toUpperCase(),cx,cy+90);
+   ctx.shadowBlur=0;ctx.fillStyle=t.a;ctx.font='700 54px Arial';ctx.fillText((tag||'OFFICIAL YOUTUBE CHANNEL').toUpperCase(),cx,cy+205);
+ }else if(layout%3===1){
+   drawCrown(cx-600,cy,1.6,t.a);
+   ctx.textAlign='left';ctx.shadowColor=t.a;ctx.shadowBlur=25;ctx.fillStyle=t.b;
+   let fs=fitText(name.toUpperCase(),1120,170,68);ctx.font=`900 ${fs}px Arial, "Noto Sans Devanagari", sans-serif`;ctx.fillText(name.toUpperCase(),cx-450,cy+30);
+   ctx.shadowBlur=0;ctx.fillStyle=t.a;ctx.font='700 48px Arial';ctx.fillText((tag||'OFFICIAL CREATOR').toUpperCase(),cx-445,cy+120);
+ }else{
+   ctx.textAlign='center';ctx.fillStyle=t.a;ctx.font='800 42px Arial';ctx.fillText('WELCOME TO MY CHANNEL',cx,cy-170);
+   ctx.shadowColor=t.a;ctx.shadowBlur=30;ctx.fillStyle=t.b;
+   let fs=fitText(name.toUpperCase(),1500,185,65);ctx.font=`900 ${fs}px Arial, "Noto Sans Devanagari", sans-serif`;ctx.fillText(name.toUpperCase(),cx,cy+10);
+   ctx.shadowBlur=0;ctx.fillStyle=t.a;ctx.font='700 52px Arial';ctx.fillText((tag||'CREATE • INSPIRE • ENTERTAIN').toUpperCase(),cx,cy+145);
+ }
+ // tiny premium footer inside safe zone
+ ctx.textAlign='center';ctx.fillStyle='#ffffff99';ctx.font='600 26px Arial';ctx.fillText('SUBSCRIBE  •  LIKE  •  SHARE',cx,cy+255);
+}
+function drawDP(name,tag,t,seed,layout){
+ const w=1080,h=1080;canvas.width=w;canvas.height=h;background(w,h,t,seed);frame(w,h,t,layout);
+ const cx=w/2,cy=h/2;
+ ctx.save();ctx.shadowColor=t.a;ctx.shadowBlur=30;ctx.strokeStyle=t.a;ctx.lineWidth=18;ctx.beginPath();ctx.arc(cx,cy,420,0,Math.PI*2);ctx.stroke();
+ ctx.shadowBlur=0;ctx.strokeStyle=t.b+'88';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,390,0,Math.PI*2);ctx.stroke();ctx.restore();
+ drawCrown(cx,cy-205,1.65,t.a);
+ ctx.textAlign='center';ctx.fillStyle=t.b;ctx.shadowColor=t.a;ctx.shadowBlur=24;
+ let fs=fitText(name.toUpperCase(),700,104,35);ctx.font=`900 ${fs}px Arial, "Noto Sans Devanagari", sans-serif`;ctx.fillText(name.toUpperCase(),cx,cy+30);
+ ctx.shadowBlur=0;ctx.fillStyle=t.a;ctx.font='800 35px Arial';ctx.fillText((tag||'OFFICIAL').toUpperCase(),cx,cy+110);
+ ctx.strokeStyle=t.a;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx-210,cy+160);ctx.lineTo(cx+210,cy+160);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.globalAlpha=.78;ctx.font='600 20px Arial';ctx.fillText('CREATOR • DESIGNER • OFFICIAL',cx,cy+205);ctx.globalAlpha=1;
+}
+function generate(force=false){
+ const name=document.getElementById('channel').value.trim();
+ if(!name){alert('पहले अपना YouTube चैनल नाम लिखें।');document.getElementById('channel').focus();return}
+ const tag=document.getElementById('tagline').value.trim();
+ const kind=document.getElementById('kind').value;
+ const choice=document.getElementById('theme').value;
+ const seed=hash(name+'|'+(force?++variation:variation));
+ const keys=Object.keys(themes);const themeKey=choice==='auto'?keys[seed%keys.length]:choice;
+ const t=themes[themeKey],layout=(seed%6);
+ currentName=name;
+ if(kind==='dp'){drawDP(name,tag,t,seed,layout);document.getElementById('sizeLabel').textContent='1080 × 1080';document.getElementById('hint').textContent='Square DP preview · Profile photo के लिए तैयार।'}
+ else{drawBanner(name,tag,t,seed,layout);document.getElementById('sizeLabel').textContent='2560 × 1440';document.getElementById('hint').textContent='YouTube Banner · मुख्य टेक्स्ट बीच के safe area में रखा गया है।'}
+}
+document.getElementById('generate').addEventListener('click',()=>generate(false));
+document.getElementById('change').addEventListener('click',()=>generate(true));
+document.getElementById('kind').addEventListener('change',()=>{if(currentName)generate(false)});
+document.getElementById('theme').addEventListener('change',()=>{if(currentName)generate(false)});
+document.getElementById('download').addEventListener('click',()=>{
+ if(!currentName){alert('पहले डिजाइन Generate करें।');return}
+ const kind=document.getElementById('kind').value;
+ const safe=currentName.replace(/[^\p{L}\p{N}-]+/gu,'-').replace(/^-|-$/g,'')||'design';
+ const a=document.createElement('a');a.download=`${safe}-${kind}-professional.png`;a.href=canvas.toDataURL('image/png');a.click();
 });
-
-function roundedRect(x,y,w,h,r){
-ctx.beginPath();
-ctx.roundRect(x,y,w,h,r);
-}
-
-function generate(){
-const name=document.getElementById("channel").value.trim();
-const tagline=document.getElementById("tagline").value.trim();
-const type=document.getElementById("type").value;
-const theme=document.getElementById("theme").value;
-const textColor=document.getElementById("textColor").value;
-const borderColor=document.getElementById("borderColor").value;
-
-if(!name){
-alert("पहले अपना नाम लिखें!");
-return;
-}
-
-canvas.width=type==="dp"?1000:1280;
-canvas.height=720;
-
-const w=canvas.width,h=canvas.height;
-const colors=themes[theme];
-
-let bg=ctx.createLinearGradient(0,0,w,h);
-bg.addColorStop(0,colors[0]);
-bg.addColorStop(0.5,"#171321");
-bg.addColorStop(1,"#080810");
-ctx.fillStyle=bg;
-ctx.fillRect(0,0,w,h);
-
-// Decorative light circles
-for(let i=0;i<65;i++){
-let x=(i*197)%w;
-let y=(i*113)%h;
-ctx.beginPath();
-ctx.arc(x,y,(i%3)+2,0,Math.PI*2);
-ctx.fillStyle=colors[2];
-ctx.globalAlpha=.3;
-ctx.fill();
-}
-ctx.globalAlpha=1;
-
-// Background glow
-let glow=ctx.createRadialGradient(w/2,h/2,20,w/2,h/2,w*.55);
-glow.addColorStop(0,colors[1]+"55");
-glow.addColorStop(1,"transparent");
-ctx.fillStyle=glow;
-ctx.fillRect(0,0,w,h);
-
-// Border
-ctx.strokeStyle=borderColor;
-ctx.lineWidth=12;
-ctx.strokeRect(22,22,w-44,h-44);
-
-// Photo
-if(uploadedImage){
-let size=type==="dp"?230:180;
-let x=type==="dp"?w/2-size/2:w/2-size/2;
-let y=type==="dp"?85:90;
-ctx.save();
-ctx.beginPath();
-ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);
-ctx.clip();
-let ratio=Math.max(size/uploadedImage.width,size/uploadedImage.height);
-let iw=uploadedImage.width*ratio;
-let ih=uploadedImage.height*ratio;
-ctx.drawImage(uploadedImage,x+(size-iw)/2,y+(size-ih)/2,iw,ih);
-ctx.restore();
-ctx.strokeStyle=borderColor;
-ctx.lineWidth=8;
-ctx.beginPath();
-ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);
-ctx.stroke();
-}
-
-// Main name
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-ctx.fillStyle=textColor;
-ctx.shadowColor=colors[2];
-ctx.shadowBlur=25;
-
-let display=name.toUpperCase();
-let maxWidth=w-100;
-let fontSize=type==="dp"?75:100;
-
-ctx.font="bold "+fontSize+"px Arial";
-while(ctx.measureText(display).width>maxWidth&&fontSize>30){
-fontSize-=3;
-ctx.font="bold "+fontSize+"px Arial";
-}
-
-if(type==="dp"){
-if(!uploadedImage){
-ctx.font="100px Arial";
-ctx.fillText("👑",w/2,190);
-}
-ctx.font="bold "+fontSize+"px Arial";
-ctx.fillText(display,w/2,uploadedImage?420:355);
-ctx.shadowBlur=0;
-ctx.font="bold 35px Arial";
-ctx.fillStyle=colors[2];
-ctx.fillText("OFFICIAL",w/2,490);
-}else{
-ctx.font="bold 42px Arial";
-ctx.fillStyle=colors[2];
-ctx.fillText("WELCOME TO",w/2,180);
-ctx.font="bold "+fontSize+"px Arial";
-ctx.fillStyle=textColor;
-ctx.fillText(display,w/2,365);
-ctx.shadowBlur=0;
-ctx.font="bold 30px Arial";
-ctx.fillStyle=colors[2];
-ctx.fillText(tagline||"LIKE • SHARE • SUBSCRIBE",w/2,455);
-ctx.font="bold 24px Arial";
-ctx.fillText("OFFICIAL YOUTUBE CHANNEL",w/2,550);
-}
-
-ctx.shadowBlur=0;
-
-// Bottom decoration
-ctx.strokeStyle=borderColor;
-ctx.lineWidth=4;
-ctx.beginPath();
-ctx.moveTo(w*.25,h-100);
-ctx.lineTo(w*.75,h-100);
-ctx.stroke();
-}
-
-function downloadDesign(){
-if(!document.getElementById("channel").value.trim()){
-alert("पहले डिजाइन बनाएं!");
-return;
-}
-const link=document.createElement("a");
-link.download="Creative-Design-Hub.png";
-link.href=canvas.toDataURL("image/png");
-link.click();
-}
-
+document.getElementById('channel').addEventListener('keydown',e=>{if(e.key==='Enter')generate(false)});
 generate();
 </script>
 </body>
