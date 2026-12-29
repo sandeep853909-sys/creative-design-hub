@@ -4,206 +4,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creative Design Hub</title>
+<title>Creative Design Hub 2.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090909;color:white;
+ margin:0;background:#090914;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- text-align:center;padding:28px 12px;
- background:#050505;border-bottom:2px solid #c9a34d;
+ padding:25px 12px;text-align:center;
+ background:linear-gradient(135deg,#17102d,#080812);
+ border-bottom:2px solid #a66cff;
 }
-header h1{color:#e9c46a;font-size:27px;margin:5px}
-header p{color:#ccc}
-main{max-width:700px;margin:auto;padding:18px}
-h2{color:#e9c46a;text-align:center}
-label{display:block;margin-top:17px;color:#e9c46a}
+header h1{color:#d1a2ff;font-size:27px;margin:5px}
+header p{color:#bbb;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}
+h2{text-align:center;color:#d1a2ff}
+.panel{
+ background:#171725;border:1px solid #39304d;
+ padding:17px;border-radius:15px;margin:15px 0;
+}
+label{
+ display:block;color:#d1a2ff;
+ margin-top:15px;font-weight:bold;font-size:14px
+}
 input,select{
- width:100%;padding:14px;margin-top:8px;
- background:#1c1c1c;color:white;
- border:1px solid #987638;border-radius:9px;
- font-size:16px;
+ width:100%;padding:13px;margin-top:8px;
+ background:#252538;color:white;
+ border:1px solid #655080;border-radius:9px;
+ font-size:15px;
 }
 button{
- width:100%;padding:15px;margin-top:15px;
- background:linear-gradient(90deg,#b58b35,#f3d78b);
- color:#111;border:0;border-radius:9px;
- font-size:16px;font-weight:bold;
+ width:100%;padding:14px;margin-top:15px;
+ background:linear-gradient(100deg,#8b4bdb,#d0a0ff);
+ color:white;border:0;border-radius:9px;
+ font-weight:bold;font-size:15px;
 }
+button:active{opacity:.8}
 .preview{
- margin-top:22px;padding:10px;
- background:#191919;border:1px solid #947437;
- border-radius:12px;
+ background:#10101a;padding:12px;
+ border:1px solid #654a87;border-radius:14px;
 }
 canvas{width:100%;display:block;border-radius:8px}
-.small{text-align:center;color:#aaa;font-size:13px}
-footer{text-align:center;color:#999;padding:25px}
+.small{text-align:center;color:#aaa;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=color]{height:48px;padding:5px}
+input[type=file]{font-size:12px}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>👑 CREATIVE DESIGN HUB</h1>
-<p>FREE PREMIUM ONLINE DESIGN MAKER</p>
+<p>PREMIUM ONLINE GRAPHIC DESIGN STUDIO</p>
 </header>
 
 <main>
-<h2>अपना डिजाइन बनाओ</h2>
-<p class="small">अपना चैनल नाम लिखें और अपना पसंदीदा डिजाइन तैयार करें।</p>
+<h2>✨ अपना प्रोफेशनल डिजाइन बनाओ</h2>
+<p class="small">अपनी पसंद का डिजाइन बनाएं और HD में डाउनलोड करें।</p>
 
-<label>अपना YouTube चैनल नाम लिखें</label>
-<input id="channel" placeholder="Example: Bhakti Path">
+<div class="panel">
 
-<label>डिजाइन चुनें</label>
+<label>अपना चैनल या ब्रांड नाम</label>
+<input id="channel" placeholder="अपना नाम लिखें">
+
+<label>डिजाइन का प्रकार</label>
 <select id="type">
 <option value="banner">YouTube Banner</option>
 <option value="dp">YouTube DP / Logo</option>
 </select>
 
-<label>अपनी डिजाइन थीम चुनें</label>
+<label>डिजाइन टेम्पलेट</label>
 <select id="theme">
-<option value="gold">Premium Black & Gold</option>
+<option value="gold">Premium Black Gold</option>
 <option value="blue">Neon Blue Gaming</option>
-<option value="red">Red Gaming</option>
 <option value="purple">Royal Purple</option>
+<option value="red">Red Fire Gaming</option>
+<option value="green">Emerald Green</option>
 </select>
 
-<label>अपना टैगलाइन लिखें</label>
-<input id="tagline" placeholder="Subscribe For More Videos">
+<label>अपनी टैगलाइन</label>
+<input id="tagline" placeholder="Subscribe For More">
+
+<label>अपनी फोटो अपलोड करें (वैकल्पिक)</label>
+<input type="file" id="photo" accept="image/*">
+
+<div class="row">
+<div>
+<label>नाम का रंग</label>
+<input type="color" id="textColor" value="#ffffff">
+</div>
+<div>
+<label>बॉर्डर का रंग</label>
+<input type="color" id="borderColor" value="#c99aff">
+</div>
+</div>
 
 <button onclick="generate()">✨ GENERATE DESIGN</button>
+</div>
 
 <div class="preview">
-<h3 style="text-align:center;color:#e9c46a">YOUR DESIGN PREVIEW</h3>
+<h3 style="text-align:center;color:#d1a2ff">
+YOUR PREMIUM DESIGN
+</h3>
 <canvas id="canvas" width="1280" height="720"></canvas>
 <p class="small">आपका डिजाइन यहाँ दिखाई देगा।</p>
 </div>
 
-<button onclick="downloadDesign()">⬇ DOWNLOAD DESIGN</button>
-</main>
+<button onclick="downloadDesign()">⬇ DOWNLOAD HD PNG</button>
 
 <footer>
-👑 Creative Design Hub<br>
-Free Online Graphic Design Maker
+👑 CREATIVE DESIGN HUB 2.0<br>
+Create • Design • Download
 </footer>
+</main>
 
 <script>
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
+let uploadedImage=null;
 
 const themes={
-gold:["#080808","#e9c46a"],
-blue:["#06152b","#00d9ff"],
-red:["#240606","#ff4545"],
-purple:["#170a2b","#c99cff"]
+gold:["#080810","#bd9144","#f8dc91"],
+blue:["#06152c","#087bdb","#00e5ff"],
+purple:["#130a28","#7734bd","#d5a0ff"],
+red:["#210707","#b51e2c","#ff7777"],
+green:["#061d18","#087d60","#76ffd1"]
 };
+
+document.getElementById("photo").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+const img=new Image();
+img.onload=()=>{uploadedImage=img;generate()};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
+});
+
+function roundedRect(x,y,w,h,r){
+ctx.beginPath();
+ctx.roundRect(x,y,w,h,r);
+}
 
 function generate(){
 const name=document.getElementById("channel").value.trim();
 const tagline=document.getElementById("tagline").value.trim();
 const type=document.getElementById("type").value;
 const theme=document.getElementById("theme").value;
+const textColor=document.getElementById("textColor").value;
+const borderColor=document.getElementById("borderColor").value;
 
 if(!name){
-alert("पहले अपना चैनल नाम लिखें!");
+alert("पहले अपना नाम लिखें!");
 return;
 }
 
-const bg=themes[theme][0];
-const accent=themes[theme][1];
-
-canvas.width=type==="dp"?720:1280;
+canvas.width=type==="dp"?1000:1280;
 canvas.height=720;
 
-const w=canvas.width;
-const h=canvas.height;
+const w=canvas.width,h=canvas.height;
+const colors=themes[theme];
 
-let gradient=ctx.createLinearGradient(0,0,w,h);
-gradient.addColorStop(0,bg);
-gradient.addColorStop(1,"#252525");
-ctx.fillStyle=gradient;
+let bg=ctx.createLinearGradient(0,0,w,h);
+bg.addColorStop(0,colors[0]);
+bg.addColorStop(0.5,"#171321");
+bg.addColorStop(1,"#080810");
+ctx.fillStyle=bg;
 ctx.fillRect(0,0,w,h);
 
-// Background decoration
-for(let i=0;i<35;i++){
+// Decorative light circles
+for(let i=0;i<65;i++){
+let x=(i*197)%w;
+let y=(i*113)%h;
 ctx.beginPath();
-ctx.arc((i*173)%w,(i*97)%h,3,0,Math.PI*2);
-ctx.fillStyle=accent;
-ctx.globalAlpha=.35;
+ctx.arc(x,y,(i%3)+2,0,Math.PI*2);
+ctx.fillStyle=colors[2];
+ctx.globalAlpha=.3;
 ctx.fill();
 }
 ctx.globalAlpha=1;
 
+// Background glow
+let glow=ctx.createRadialGradient(w/2,h/2,20,w/2,h/2,w*.55);
+glow.addColorStop(0,colors[1]+"55");
+glow.addColorStop(1,"transparent");
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,w,h);
+
 // Border
-ctx.strokeStyle=accent;
-ctx.lineWidth=8;
-ctx.strokeRect(25,25,w-50,h-50);
-
-ctx.textAlign="center";
-ctx.fillStyle=accent;
-
-if(type==="dp"){
-ctx.beginPath();
-ctx.arc(w/2,h/2,270,0,Math.PI*2);
+ctx.strokeStyle=borderColor;
 ctx.lineWidth=12;
+ctx.strokeRect(22,22,w-44,h-44);
+
+// Photo
+if(uploadedImage){
+let size=type==="dp"?230:180;
+let x=type==="dp"?w/2-size/2:w/2-size/2;
+let y=type==="dp"?85:90;
+ctx.save();
+ctx.beginPath();
+ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);
+ctx.clip();
+let ratio=Math.max(size/uploadedImage.width,size/uploadedImage.height);
+let iw=uploadedImage.width*ratio;
+let ih=uploadedImage.height*ratio;
+ctx.drawImage(uploadedImage,x+(size-iw)/2,y+(size-ih)/2,iw,ih);
+ctx.restore();
+ctx.strokeStyle=borderColor;
+ctx.lineWidth=8;
+ctx.beginPath();
+ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);
 ctx.stroke();
-
-ctx.font="bold 65px Arial";
-ctx.fillText("👑",w/2,h/2-105);
-
-ctx.font="bold 48px Arial";
-let shortName=name.toUpperCase();
-while(ctx.measureText(shortName).width>570 && shortName.length>3){
-shortName=shortName.slice(0,-1);
 }
-ctx.fillText(shortName,w/2,h/2);
 
-ctx.font="bold 28px Arial";
-ctx.fillText("OFFICIAL",w/2,h/2+65);
-
-}else{
-ctx.font="bold 35px Arial";
-ctx.fillText("WELCOME TO",w/2,220);
+// Main name
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillStyle=textColor;
+ctx.shadowColor=colors[2];
+ctx.shadowBlur=25;
 
 let display=name.toUpperCase();
-let fontSize=85;
+let maxWidth=w-100;
+let fontSize=type==="dp"?75:100;
+
 ctx.font="bold "+fontSize+"px Arial";
-while(ctx.measureText(display).width>w-130 && fontSize>35){
+while(ctx.measureText(display).width>maxWidth&&fontSize>30){
 fontSize-=3;
 ctx.font="bold "+fontSize+"px Arial";
 }
-ctx.fillText(display,w/2,355);
 
-ctx.fillStyle="#ffffff";
-ctx.font="bold 28px Arial";
-ctx.fillText(tagline || "LIKE • SHARE • SUBSCRIBE",w/2,440);
-
-ctx.strokeStyle=accent;
-ctx.lineWidth=3;
-ctx.beginPath();
-ctx.moveTo(w/2-250,490);
-ctx.lineTo(w/2+250,490);
-ctx.stroke();
-
-ctx.font="22px Arial";
-ctx.fillStyle=accent;
-ctx.fillText("OFFICIAL YOUTUBE CHANNEL",w/2,545);
+if(type==="dp"){
+if(!uploadedImage){
+ctx.font="100px Arial";
+ctx.fillText("👑",w/2,190);
 }
+ctx.font="bold "+fontSize+"px Arial";
+ctx.fillText(display,w/2,uploadedImage?420:355);
+ctx.shadowBlur=0;
+ctx.font="bold 35px Arial";
+ctx.fillStyle=colors[2];
+ctx.fillText("OFFICIAL",w/2,490);
+}else{
+ctx.font="bold 42px Arial";
+ctx.fillStyle=colors[2];
+ctx.fillText("WELCOME TO",w/2,180);
+ctx.font="bold "+fontSize+"px Arial";
+ctx.fillStyle=textColor;
+ctx.fillText(display,w/2,365);
+ctx.shadowBlur=0;
+ctx.font="bold 30px Arial";
+ctx.fillStyle=colors[2];
+ctx.fillText(tagline||"LIKE • SHARE • SUBSCRIBE",w/2,455);
+ctx.font="bold 24px Arial";
+ctx.fillText("OFFICIAL YOUTUBE CHANNEL",w/2,550);
+}
+
+ctx.shadowBlur=0;
+
+// Bottom decoration
+ctx.strokeStyle=borderColor;
+ctx.lineWidth=4;
+ctx.beginPath();
+ctx.moveTo(w*.25,h-100);
+ctx.lineTo(w*.75,h-100);
+ctx.stroke();
 }
 
 function downloadDesign(){
-const name=document.getElementById("channel").value.trim();
-if(!name){
-alert("पहले डिजाइन तैयार करें!");
+if(!document.getElementById("channel").value.trim()){
+alert("पहले डिजाइन बनाएं!");
 return;
 }
 const link=document.createElement("a");
-link.download="Creative-Design-"+name.replace(/\s+/g,"-")+".png";
+link.download="Creative-Design-Hub.png";
 link.href=canvas.toDataURL("image/png");
 link.click();
 }
+
 generate();
 </script>
 </body>
